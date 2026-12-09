@@ -3,12 +3,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: gaslinerepairpros:latest
-    container_name: gaslinerepairpros-web
+      args:
+        NEXT_PUBLIC_SITE_URL: https://garagedoortechpro.com
+    image: garagedoortechpro:latest
+    container_name: garagedoortechpro-web
     ports:
       - "3000:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - NEXT_PUBLIC_SITE_URL=https://gaslinerepairpros.com
+      - NEXT_PUBLIC_SITE_URL=https://garagedoortechpro.com
     restart: unless-stopped
